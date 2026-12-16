@@ -1,0 +1,241 @@
+.trend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.trend-card {
+  --tone: var(--flat);
+  --badge-bg: var(--flat-soft);
+  --card-glow: rgba(215, 208, 187, 0.05);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 206px;
+  overflow: hidden;
+  padding: 17px 18px 15px;
+  color: inherit;
+  text-decoration: none;
+  background:
+    radial-gradient(120% 105% at 0% 0%, var(--card-glow), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.012));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  animation: rise-in 320ms ease both;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.trend-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+
+.trend-card:focus-visible {
+  outline-offset: 2px;
+}
+
+.trend-card.up {
+  --tone: var(--up);
+  --badge-bg: var(--up-soft);
+  --card-glow: rgba(183, 221, 143, 0.09);
+}
+
+.trend-card.flat {
+  --tone: var(--flat);
+  --badge-bg: var(--flat-soft);
+  --card-glow: rgba(215, 208, 187, 0.045);
+}
+
+.trend-card.down {
+  --tone: var(--down);
+  --badge-bg: var(--down-soft);
+  --card-glow: rgba(255, 157, 138, 0.085);
+}
+
+.trend-card.new {
+  --tone: var(--blue);
+  --badge-bg: var(--blue-soft);
+  --card-glow: rgba(143, 184, 245, 0.085);
+}
+
+.trend-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.trend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 0 9px;
+  color: var(--tone);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  background: var(--badge-bg);
+  border-radius: 999px;
+}
+
+.trend-badge .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.trend-context {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trend-name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trend-change-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-top: 7px;
+}
+
+.trend-change {
+  color: var(--tone);
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-change.is-word {
+  font-size: 30px;
+  letter-spacing: -0.035em;
+}
+
+.trend-vs {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.trend-detail {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.trend-detail strong {
+  color: var(--text-soft);
+  font-weight: 650;
+}
+
+.trend-detail .was {
+  color: var(--faint);
+}
+
+.trend-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 13px;
+  color: var(--faint);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.trend-foot-copy {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trend-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color 140ms ease;
+}
+
+.trend-link .icon {
+  width: 13px;
+  height: 13px;
+  transition: transform 140ms ease;
+}
+
+.trend-card:hover .trend-link {
+  color: var(--text);
+}
+
+.trend-card:hover .trend-link .icon {
+  transform: translateX(2px);
+}
+
+.trend-inactive {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 15px;
+  padding: 15px 18px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.trend-inactive-title {
+  margin: 0 4px 0 0;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.inactive-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 11px;
+  color: var(--muted);
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.inactive-chip strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.inactive-chip span {
+  color: var(--faint);
+}

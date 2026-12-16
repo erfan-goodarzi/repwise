@@ -1,0 +1,27 @@
+html[lang="fa"] .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] .trend-headline,
+html[lang="fa"] .brand-name,
+html[lang="fa"] .log-card-title,
+html[lang="fa"] .chart-title,
+html[lang="fa"] #exercise-form-title,
+html[lang="fa"] .history-exercise-head h2 {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .history-chevron .icon,
+html[dir="rtl"] .trend-link .icon,
+html[dir="rtl"] .inline-link .icon,
+html[dir="rtl"] .date-picker-month .icon,
+html[dir="rtl"] .date-nav .icon-button .icon {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .field-label em {
+  margin-inline-start: 4px;
+  margin-left: 0;
+}

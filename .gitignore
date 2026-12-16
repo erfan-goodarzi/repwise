@@ -1,0 +1,13 @@
+# Go build and test output
+/repwise
+/repwise.exe
+*.test
+/coverage.out
+
+# Local workout logs and atomic-write temporary files
+/data.json
+/my-log.json
+.*.json.tmp-*
+
+/graphify-out/
+.DS_Store

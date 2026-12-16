@@ -1,0 +1,118 @@
+@media (max-width: 1080px) {
+  .trend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .exercises-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "form" "heading" "list";
+  }
+
+  .exercise-form-panel {
+    position: static;
+    margin-bottom: 7px;
+  }
+}
+
+@media (max-width: 960px) {
+  .log-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .picker-card {
+    position: static;
+    order: -1;
+  }
+
+  .picker-list {
+    max-height: 44vh;
+  }
+
+  .picker-chevron {
+    display: grid;
+  }
+}
+
+@media (max-width: 760px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .trend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar-inner {
+    padding: 11px 16px;
+    gap: 10px;
+  }
+
+  .brand-name {
+    display: none;
+  }
+
+  .main {
+    padding: 26px 16px 60px;
+  }
+
+  .screen-head {
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .date-nav {
+    width: 100%;
+  }
+
+  .date-pill {
+    flex: 1;
+  }
+
+  .segmented.tabs-major {
+    width: 100%;
+  }
+
+  .segmented.tabs-major button {
+    flex: 1;
+  }
+
+  .trend-hero {
+    padding: 22px 20px;
+    border-radius: 24px;
+  }
+
+  .trend-controls {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .trend-copy {
+    flex-basis: 100%;
+  }
+
+  .filter-bar {
+    align-items: flex-start;
+  }
+
+  .filter-field {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .select-input {
+    max-width: none;
+    min-width: 180px;
+  }
+
+  .exercise-form-panel {
+    padding: 19px;
+    border-radius: 22px;
+  }
+}

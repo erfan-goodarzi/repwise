@@ -1,0 +1,135 @@
+@media (max-width: 560px) {
+  .topbar-inner {
+    padding: 10px 14px;
+  }
+
+  .main-nav {
+    padding: 3px;
+  }
+
+  .nav-tab {
+    padding: 9px clamp(4px, calc(10vw - 28px), 12px);
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
+  .nav-tab .icon {
+    display: none;
+  }
+
+  .main {
+    padding: 22px 14px 56px;
+  }
+
+  h1,
+  .trend-headline {
+    font-size: 2rem;
+  }
+
+  .screen-head {
+    margin-bottom: 20px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    margin-bottom: 7px;
+  }
+
+  .session-column {
+    --set-columns: 20px minmax(96px, 1.3fr) minmax(54px, 0.65fr) 32px;
+    --set-gap: 6px;
+  }
+
+  .log-card {
+    padding: 15px 14px 11px;
+    border-radius: 22px;
+  }
+
+  .log-card-title {
+    font-size: 17px;
+  }
+
+  .remove-exercise {
+    width: 34px;
+    height: 34px;
+  }
+
+  .set-header {
+    font-size: 9px;
+    padding-bottom: 5px;
+  }
+
+  .set-row {
+    margin-top: 6px;
+  }
+
+  .stepper {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    padding: 3px;
+    border-radius: 14px;
+  }
+
+  .step-button {
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .stepper-input {
+    height: 38px;
+    font-size: 21px;
+  }
+
+  .weight-input {
+    height: 46px;
+    padding: 0 2px;
+    font-size: 15px;
+    border-radius: 13px;
+  }
+
+  .remove-set {
+    width: 32px;
+    height: 32px;
+  }
+
+  .picker-card {
+    border-radius: 22px;
+  }
+
+  .picker-head {
+    padding: 14px 18px 4px;
+  }
+
+  .picker-body {
+    padding: 0 10px 11px;
+  }
+
+  .picker-search input {
+    font-size: 16px;
+  }
+
+  .picker-item {
+    min-height: 60px;
+  }
+
+  .picker-copy strong {
+    font-size: 14px;
+  }
+
+  .picker-copy small {
+    font-size: 12px;
+  }
+
+  .session-footer {
+    margin-top: 10px;
+  }
+
+  .empty-state {
+    padding: 36px 18px;
+    border-radius: 22px;
+  }
+
+  .empty-state h2,
+  .empty-state h3 {
+    font-size: 19px;
+  }
+}

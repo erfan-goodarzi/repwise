@@ -1,0 +1,213 @@
+.picker-card {
+  position: sticky;
+  top: 92px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px 8px;
+  text-align: start;
+  background: transparent;
+  border: 0;
+}
+
+.picker-head .eyebrow {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.picker-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.picker-chevron {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 50%;
+  transition: transform 180ms ease;
+}
+
+.picker-chevron .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.picker-card.is-open .picker-chevron {
+  transform: rotate(180deg);
+}
+
+.picker-library-link {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0 20px 8px;
+}
+
+.picker-library-link .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.picker-body {
+  display: none;
+  padding: 0 14px 14px;
+}
+
+.picker-card.is-open .picker-body {
+  display: block;
+}
+
+.picker-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 4px 10px;
+  padding: 0 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.picker-search .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--faint);
+}
+
+.picker-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  color: var(--text);
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.picker-search:focus-within {
+  border-color: rgba(125, 211, 199, 0.36);
+}
+
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: calc(100vh - 275px);
+  overflow-y: auto;
+  padding: 1px 2px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 10px 9px 14px;
+  text-align: start;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.picker-item:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--line);
+}
+
+.picker-item:active {
+  transform: scale(0.992);
+}
+
+.picker-item.is-added {
+  background: rgba(125, 211, 199, 0.055);
+  border-color: rgba(125, 211, 199, 0.14);
+}
+
+.picker-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.picker-copy strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-copy small {
+  margin-top: 1px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-add {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.picker-add .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.picker-item:hover .picker-add {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.picker-item.is-added .picker-add {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.picker-empty {
+  padding: 14px 10px 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.picker-empty p {
+  margin: 0 0 8px;
+}

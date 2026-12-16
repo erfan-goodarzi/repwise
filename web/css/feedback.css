@@ -1,0 +1,132 @@
+.app-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 50vh;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.app-loading p {
+  margin: 0;
+}
+
+.app-loading.is-error {
+  gap: 12px;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.app-loading.is-error h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.app-loading.is-error .primary-button {
+  width: auto;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 22px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+.toast {
+  position: fixed;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 28px));
+  min-width: min(420px, calc(100vw - 28px));
+  padding: 10px 10px 10px 12px;
+  background: rgba(24, 23, 18, 0.97);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  animation: toast-in 220ms ease both;
+  transform: translateX(-50%);
+}
+
+.toast-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+
+.toast-icon .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.toast.tone-error .toast-icon {
+  color: var(--down);
+  background: var(--down-soft);
+}
+
+.toast-message {
+  flex: 1;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.toast-action {
+  flex: none;
+  min-height: 36px;
+  padding: 0 13px;
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 750;
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+}
+
+.toast-action:hover {
+  filter: brightness(1.05);
+}
+
+.toast-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+
+.toast-close:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.toast-close .icon {
+  width: 15px;
+  height: 15px;
+}

@@ -1,0 +1,50 @@
+@media (max-width: 380px) {
+  .topbar-inner {
+    padding: 10px 12px;
+    gap: 7px;
+  }
+
+  .nav-tab {
+    gap: 0;
+  }
+
+  .main {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .date-nav {
+    gap: 6px;
+  }
+
+  .date-pill {
+    padding: 0 12px;
+  }
+
+  .icon-button,
+  .today-button {
+    min-height: 42px;
+  }
+
+  .icon-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .today-button {
+    padding: 0 12px;
+  }
+
+  .field-row {
+    gap: 9px;
+  }
+
+  .form-stepper {
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+  }
+
+  .trend-counts {
+    gap: 5px 12px;
+    font-size: 12px;
+  }
+}

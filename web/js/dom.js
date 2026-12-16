@@ -1,0 +1,51 @@
+export function getEls() {
+  return {
+    loading: document.getElementById("app-loading"),
+    screens: {
+      log: document.getElementById("screen-log"),
+      progress: document.getElementById("screen-progress"),
+      exercises: document.getElementById("screen-exercises"),
+    },
+    navTabs: [...document.querySelectorAll(".nav-tab")],
+    langToggle: document.getElementById("lang-toggle"),
+
+    logEyebrow: document.getElementById("log-eyebrow"),
+    logTitle: document.getElementById("log-title"),
+    datePillLabel: document.getElementById("date-pill-label"),
+    datePicker: document.getElementById("date-picker"),
+    datePickerToggle: document.getElementById("date-picker-toggle"),
+    nextDayButton: document.getElementById("next-day-button"),
+    todayButton: document.getElementById("today-button"),
+    sessionSummary: document.getElementById("session-summary"),
+    saveState: document.getElementById("save-state"),
+    sessionExercises: document.getElementById("session-exercises"),
+    sessionFooter: document.getElementById("session-footer"),
+    pickerCard: document.getElementById("picker-card"),
+    pickerToggle: document.getElementById("picker-toggle"),
+    pickerBody: document.getElementById("picker-body"),
+
+    progressTabs: document.getElementById("progress-tabs"),
+    progressSummary: document.getElementById("progress-summary"),
+    progressCharts: document.getElementById("progress-charts"),
+    progressHistory: document.getElementById("progress-history"),
+
+    exerciseCount: document.getElementById("exercise-count"),
+    exerciseList: document.getElementById("exercise-list"),
+    exerciseForm: document.getElementById("exercise-form"),
+    exerciseFormPanel: document.getElementById("exercise-form-panel"),
+    exerciseFormTitle: document.getElementById("exercise-form-title"),
+    exerciseFormCancel: document.getElementById("exercise-form-cancel"),
+    exerciseName: document.getElementById("exercise-name"),
+    exerciseSets: document.getElementById("exercise-sets"),
+    exerciseReps: document.getElementById("exercise-reps"),
+    exerciseWeight: document.getElementById("exercise-weight"),
+    exerciseFormError: document.getElementById("exercise-form-error"),
+    exerciseSubmit: document.getElementById("exercise-submit"),
+
+    toast: document.getElementById("toast"),
+    toastIcon: document.getElementById("toast-icon"),
+    toastMessage: document.getElementById("toast-message"),
+    toastAction: document.getElementById("toast-action"),
+    toastClose: document.getElementById("toast-close"),
+  };
+}

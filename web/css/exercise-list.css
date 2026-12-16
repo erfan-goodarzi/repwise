@@ -1,0 +1,186 @@
+.exercises-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr);
+  grid-template-areas: "heading ." "list form";
+  align-items: start;
+  gap: 15px 22px;
+}
+
+.exercise-list-panel {
+  grid-area: list;
+  min-width: 0;
+}
+
+.list-heading {
+  grid-area: heading;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 3px;
+}
+
+.list-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 27px;
+  min-height: 24px;
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.removed-block {
+  margin-top: 24px;
+  padding: 0 2px;
+}
+
+.removed-block summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px 7px 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 650;
+  list-style: none;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.removed-block summary::-webkit-details-marker {
+  display: none;
+}
+
+.removed-block summary:hover {
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.removed-chevron {
+  width: 15px;
+  height: 15px;
+  transition: transform 160ms ease;
+}
+
+.removed-block[open] .removed-chevron {
+  transform: rotate(180deg);
+}
+
+.removed-note {
+  margin: 2px 0 13px 10px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.exercise-card.is-removed {
+  opacity: 0.66;
+}
+
+.exercise-card.is-removed:hover {
+  opacity: 0.9;
+}
+
+.exercise-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  padding-inline-start: 17px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.exercise-card:hover {
+  background: linear-gradient(180deg, var(--panel-3), var(--panel));
+  border-color: var(--line-strong);
+}
+
+.exercise-info {
+  min-width: 0;
+}
+
+.exercise-name {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 660;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+
+.exercise-spec {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.exercise-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.small-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 11px;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.small-button .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.small-button:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--line-strong);
+}
+
+.small-button.icon-only {
+  width: 36px;
+  padding: 0;
+}
+
+.small-button.danger:hover {
+  color: var(--down);
+  background: var(--down-soft);
+  border-color: rgba(255, 157, 138, 0.24);
+}

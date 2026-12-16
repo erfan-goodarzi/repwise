@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0f12">
+  <meta name="description" content="A small, private workout tracker that works fully offline.">
+  <title>Repwise — Workout log</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Set the reading direction before first paint so Persian never flashes LTR.
+    try {
+      var saved = localStorage.getItem("repwise.lang");
+      var useFa = saved === "fa" || (saved !== "en" && /^fa\b/i.test(navigator.language || ""));
+      if (useFa) {
+        document.documentElement.lang = "fa";
+        document.documentElement.dir = "rtl";
+        document.title = "Repwise — دفتر تمرین";
+      }
+    } catch (error) {
+      // Storage can be blocked; English stays the default.
+    }
+  </script>
+  <script defer src="vendor/chart.umd.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#log" aria-label="Repwise home" data-i18n-aria="brand.home">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#7DD3C7"/>
+            <path d="M9.5 25v-6M15 25V14M20.5 25v-4.5M26 25V9.5" fill="none" stroke="#062220" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">Repwise</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation" data-i18n-aria="nav.main">
+          <a class="nav-tab" href="#log" data-nav="log">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-log"></use></svg>
+            <span data-i18n="nav.log">Log</span>
+          </a>
+          <a class="nav-tab" href="#progress" data-nav="progress">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-progress"></use></svg>
+            <span data-i18n="nav.progress">Progress</span>
+          </a>
+          <a class="nav-tab" href="#history" data-nav="history">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-calendar"></use></svg>
+            <span data-i18n="progress.history">History</span>
+          </a>
+          <a class="nav-tab" href="#exercises" data-nav="exercises">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-exercises"></use></svg>
+            <span data-i18n="nav.exercises">Exercises</span>
+          </a>
+        </nav>
+
+        <button type="button" class="lang-toggle" id="lang-toggle" data-action="toggle-lang"
+                aria-label="Switch to Persian" data-i18n-aria="lang.toggleAria">فا</button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <div id="app-loading" class="app-loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <p data-i18n="loading">Loading your log…</p>
+      </div>
+
+      <section id="screen-log" class="screen" data-screen="log" hidden aria-labelledby="log-title">
+        <header class="screen-head">
+          <div>
+            <p class="eyebrow" id="log-eyebrow" data-i18n="log.eyebrow">Quick log</p>
+            <h1 id="log-title">Today</h1>
+          </div>
+          <div class="date-nav" role="group" aria-label="Choose workout date" data-i18n-aria="log.dateGroup">
+            <button type="button" class="icon-button" data-action="prev-day" aria-label="Previous day" data-i18n-aria="date.prev">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-chevron-left"></use></svg>
+            </button>
+            <button type="button" class="date-pill" id="date-picker-toggle" aria-haspopup="dialog"
+                    aria-controls="date-picker" title="Choose a date" data-i18n-title="log.chooseDate">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-calendar"></use></svg>
+              <span id="date-pill-label">Today</span>
+            </button>
+            <button type="button" class="icon-button" id="next-day-button" data-action="next-day" aria-label="Next day" data-i18n-aria="date.next">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-chevron-right"></use></svg>
+            </button>
+            <button type="button" class="today-button" id="today-button" data-action="today" data-i18n="date.today">Today</button>
+          </div>
+        </header>
+
+        <div class="log-grid">
+          <section class="session-column" aria-label="Workout for the selected day" data-i18n-aria="log.sessionRegion">
+            <div class="session-toolbar">
+              <div class="session-summary" id="session-summary"></div>
+              <div class="save-state" id="save-state" role="status" aria-live="polite"></div>
+            </div>
+            <div id="session-exercises" class="session-exercises"></div>
+            <div id="session-footer" class="session-footer"></div>
+          </section>
+
+          <aside class="picker-card" id="picker-card" aria-labelledby="picker-title">
+            <button type="button" class="picker-head" id="picker-toggle" data-action="toggle-picker" aria-expanded="true" aria-controls="picker-body">
+              <span>
+                <span class="eyebrow" data-i18n="picker.library">Library</span>
+                <span class="picker-title" id="picker-title" data-i18n="picker.add">Add exercise</span>
+              </span>
+              <span class="picker-chevron" aria-hidden="true">
+                <svg class="icon"><use href="/icons.svg#icon-chevron-down"></use></svg>
+              </span>
+            </button>
+            <a class="picker-library-link inline-link" href="#exercises">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-plus"></use></svg>
+              <span data-i18n="picker.addToLibrary">Add to exercise library</span>
+            </a>
+            <div class="picker-body" id="picker-body"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-progress" class="screen" data-screen="progress" hidden aria-labelledby="progress-title">
+        <header class="screen-head">
+          <div>
+            <p class="eyebrow" data-i18n="progress.eyebrow">Your direction</p>
+            <h1 id="progress-title" data-i18n="progress.title">Progress</h1>
+          </div>
+          <div class="segmented tabs-major" id="progress-tabs" role="group" aria-label="Progress sections" data-i18n-aria="progress.tabs">
+            <button type="button" data-action="progress-tab" data-tab="summary" aria-pressed="true" data-i18n="progress.summary">Summary</button>
+            <button type="button" data-action="progress-tab" data-tab="charts" aria-pressed="false" data-i18n="progress.charts">Charts</button>
+            <button type="button" data-action="progress-tab" data-tab="history" aria-pressed="false" data-i18n="progress.history">History</button>
+          </div>
+        </header>
+        <div id="progress-summary" class="progress-panel" aria-live="polite"></div>
+        <div id="progress-charts" class="progress-panel" hidden></div>
+        <div id="progress-history" class="progress-panel" hidden></div>
+      </section>
+
+      <section id="screen-exercises" class="screen" data-screen="exercises" hidden aria-labelledby="exercises-title">
+        <header class="screen-head">
+          <div>
+            <p class="eyebrow" data-i18n="exercises.eyebrow">Your library</p>
+            <h1 id="exercises-title" data-i18n="exercises.title">Exercises</h1>
+          </div>
+          <button type="button" class="accent-ghost-button" data-action="new-exercise">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-plus"></use></svg>
+            <span data-i18n="exercises.new">New exercise</span>
+          </button>
+        </header>
+
+        <div class="exercises-layout">
+          <div class="list-heading">
+            <h2 id="exercise-list-title" data-i18n="exercises.listTitle">Your exercises</h2>
+            <span class="count-pill" id="exercise-count">0</span>
+          </div>
+          <section class="exercise-list-panel" aria-labelledby="exercise-list-title">
+            <div id="exercise-list" class="exercise-list"></div>
+          </section>
+
+          <aside class="panel-card exercise-form-panel" id="exercise-form-panel" aria-labelledby="exercise-form-title">
+            <form id="exercise-form" novalidate>
+              <div class="form-head">
+                <div>
+                  <p class="eyebrow" data-i18n="picker.library">Library</p>
+                  <h2 id="exercise-form-title" data-i18n="form.titleNew">New exercise</h2>
+                </div>
+                <button type="button" class="text-button" id="exercise-form-cancel" data-action="cancel-exercise-edit" data-i18n="form.cancel" hidden>Cancel</button>
+              </div>
+
+              <label class="field">
+                <span class="field-label" data-i18n="form.name">Name</span>
+                <input class="text-input" id="exercise-name" name="name" type="text" maxlength="80"
+                       autocomplete="off" placeholder="e.g. Goblet Squat" data-i18n-placeholder="form.namePlaceholder" required>
+              </label>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="exercise-sets" data-i18n="form.sets">Sets</label>
+                  <div class="form-stepper">
+                    <button type="button" class="step-button" data-action="form-step" data-field="sets" data-delta="-1" aria-label="Decrease sets" data-i18n-aria="form.decreaseSets">
+                      <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-minus"></use></svg>
+                    </button>
+                    <input class="stepper-input" id="exercise-sets" type="number" inputmode="numeric" min="1" step="1" value="3" required>
+                    <button type="button" class="step-button" data-action="form-step" data-field="sets" data-delta="1" aria-label="Increase sets" data-i18n-aria="form.increaseSets">
+                      <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-plus"></use></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="exercise-reps" data-i18n="form.reps">Reps</label>
+                  <div class="form-stepper">
+                    <button type="button" class="step-button" data-action="form-step" data-field="reps" data-delta="-1" aria-label="Decrease reps" data-i18n-aria="form.decreaseReps">
+                      <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-minus"></use></svg>
+                    </button>
+                    <input class="stepper-input" id="exercise-reps" type="number" inputmode="numeric" min="1" step="1" value="10" required>
+                    <button type="button" class="step-button" data-action="form-step" data-field="reps" data-delta="1" aria-label="Increase reps" data-i18n-aria="form.increaseReps">
+                      <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-plus"></use></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="field">
+                <span class="field-label"><span data-i18n="form.weightLabel">Default weight (kg)</span> <em data-i18n="form.optional">optional</em></span>
+                <input class="text-input" id="exercise-weight" type="number" inputmode="decimal" min="0" step="any"
+                       placeholder="Leave blank for bodyweight" data-i18n-placeholder="form.weightPlaceholder">
+              </label>
+
+              <p class="form-error" id="exercise-form-error" role="alert" hidden></p>
+              <button type="submit" class="primary-button" id="exercise-submit" data-i18n="form.submitNew">Save exercise</button>
+              <p class="form-hint" data-i18n="form.hint">Leave weight blank for bodyweight exercises.</p>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="date-picker" class="date-picker" aria-labelledby="date-picker-title">
+    <header class="date-picker-head">
+      <h2 id="date-picker-title" data-i18n="log.chooseDate">Choose a date</h2>
+      <button type="button" class="icon-button" data-calendar-action="close" aria-label="Close" data-i18n-aria="date.close">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-x"></use></svg>
+      </button>
+    </header>
+    <div class="date-picker-month">
+      <button type="button" class="icon-button" data-calendar-action="previous" aria-label="Previous month" data-i18n-aria="date.prevMonth">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-chevron-left"></use></svg>
+      </button>
+      <p id="date-picker-month" aria-live="polite"></p>
+      <button type="button" class="icon-button" data-calendar-action="next" aria-label="Next month" data-i18n-aria="date.nextMonth">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-chevron-right"></use></svg>
+      </button>
+    </div>
+    <div class="date-picker-days" aria-labelledby="date-picker-month" role="group"></div>
+    <button type="button" class="today-button" data-calendar-action="today" data-i18n="date.today">Today</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon" id="toast-icon">
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-check"></use></svg>
+    </span>
+    <span class="toast-message" id="toast-message"></span>
+    <button type="button" class="toast-action" id="toast-action" hidden></button>
+    <button type="button" class="toast-close" id="toast-close" aria-label="Dismiss notification" data-i18n-aria="toast.dismiss">
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-x"></use></svg>
+    </button>
+  </div>
+</body>
+</html>

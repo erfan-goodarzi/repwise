@@ -1,0 +1,152 @@
+@media (max-width: 560px) {
+  .segmented button {
+    min-height: 40px;
+    padding: 0 13px;
+  }
+
+  .trend-hero {
+    padding: 20px 18px;
+    border-radius: 22px;
+  }
+
+  .trend-headline {
+    font-size: 1.75rem;
+  }
+
+  .trend-card {
+    min-height: 198px;
+    padding: 16px 16px 14px;
+    border-radius: 20px;
+  }
+
+  .trend-change {
+    font-size: 34px;
+  }
+
+  .trend-inactive {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .chart-card {
+    padding: 15px 12px 9px;
+    border-radius: 20px;
+  }
+
+  .chart-head {
+    padding: 0 4px;
+  }
+
+  .chart-canvas-wrap {
+    height: 212px;
+    margin-top: 10px;
+  }
+
+  .filter-bar {
+    gap: 11px;
+  }
+
+  .filter-note {
+    font-size: 12.5px;
+  }
+
+  .history-card {
+    padding: 8px 7px 8px 10px;
+    border-radius: 18px;
+    gap: 4px;
+  }
+
+  .history-open {
+    gap: 10px;
+  }
+
+  .date-badge {
+    width: 46px;
+    border-radius: 12px;
+  }
+
+  .date-badge-day {
+    font-size: 19px;
+  }
+
+  .history-title {
+    font-size: 13px;
+  }
+
+  .history-meta,
+  .history-exercises {
+    font-size: 11px;
+  }
+
+  .history-chevron {
+    display: none;
+  }
+
+  .history-exercise-head h2 {
+    font-size: 20px;
+  }
+
+  .history-entry {
+    padding: 14px;
+    border-radius: 17px;
+  }
+
+  .edit-day-button {
+    padding: 0 8px;
+  }
+
+  .set-chip {
+    min-height: 32px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
+
+  .exercise-card {
+    padding: 13px 11px;
+    padding-inline-start: 14px;
+    gap: 8px;
+    border-radius: 17px;
+  }
+
+  .exercise-name {
+    font-size: 14.5px;
+  }
+
+  .exercise-spec {
+    font-size: 11.5px;
+  }
+
+  .small-button {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .small-button.icon-only {
+    width: 34px;
+  }
+
+  .exercise-form-panel {
+    padding: 18px 16px;
+  }
+
+  .form-stepper {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+  }
+
+  .form-head h2 {
+    font-size: 20px;
+  }
+
+  .toast {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    min-width: 0;
+    max-width: none;
+    padding: 9px 8px 9px 10px;
+  }
+
+  .toast-message {
+    font-size: 12.5px;
+  }
+}
