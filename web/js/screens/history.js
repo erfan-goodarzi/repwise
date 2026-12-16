@@ -3,7 +3,7 @@ import { t } from "../i18n.js";
 import { getExercise, setsForExercise, sortedSessions, statsFromSets } from "../store.js";
 import { emptyState } from "../ui.js";
 import { escapeHTML as esc, icon } from "../utils.js";
-import { filterBar } from "./progress-filter.js";
+import { filterBar, sessionsInRange } from "./progress-filter.js";
 
 function deleteButton(session) {
   return `<button class="history-delete" type="button" data-action="delete-day" data-date="${esc(session.date)}"
@@ -40,10 +40,14 @@ function exerciseEntry(session, sets) {
   </article>`;
 }
 
-export function renderHistory(panel, state, selected) {
-  const sessions = sortedSessions(state, true);
+export function renderHistory(panel, state, selected, range) {
+  const sessions = range === "all" ? sortedSessions(state, true) : sessionsInRange(state, range, true);
   const exercise = getExercise(state, selected);
-  const filter = filterBar(state, "history-exercise", selected, t(exercise ? "history.exerciseNote" : "history.allNote"));
+  const filter = filterBar(state, "history", selected, range, t(exercise ? "history.exerciseNote" : "history.allNote"));
+  if (!sessions.length && range !== "all") {
+    panel.innerHTML = filter + emptyState("calendar", t("filter.emptyTitle"), t("filter.emptyText"));
+    return;
+  }
   if (!exercise) {
     panel.innerHTML = filter + (sessions.length
       ? `<div class="history-list">${sessions.map((session) => historyCard(state, session)).join("")}</div>`
@@ -53,7 +57,7 @@ export function renderHistory(panel, state, selected) {
   const matches = sessions.map((session) => [session, setsForExercise(session, selected)]).filter(([, sets]) => sets.length);
   const { best } = statsFromSets(matches.flatMap(([, sets]) => sets));
   panel.innerHTML = filter + (best ? `<div class="history-exercise-head"><h2>${esc(exercise.name)}</h2>
-    <p class="history-exercise-stats">${esc(t("history.allTimeBest", {
+    <p class="history-exercise-stats">${esc(t(range === "all" ? "history.allTimeBest" : "history.rangeBest", {
       sessions: count(matches.length, "session"), best: setText(best),
     }))}</p></div><div class="history-list">${matches.map(([session, sets]) => exerciseEntry(session, sets)).join("")}</div>`
     : emptyState("calendar", t("history.noExerciseTitle"), t("history.noExerciseText", { name: exercise.name })));

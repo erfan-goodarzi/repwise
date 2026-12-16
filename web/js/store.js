@@ -38,7 +38,12 @@ export function normalizeData(raw) {
       }))
     : [];
   sessions.sort((a, b) => a.date.localeCompare(b.date));
-  return { exercises, sessions };
+  const groups = Array.isArray(raw?.groups) ? raw.groups.filter((group) => group
+    && typeof group.id === "string" && typeof group.name === "string" && Array.isArray(group.exerciseIds))
+    .map(({ id, name, exerciseIds }) => ({
+      id, name, exerciseIds: [...new Set(exerciseIds.filter((exerciseId) => typeof exerciseId === "string"))],
+    })) : [];
+  return { exercises, sessions, groups };
 }
 
 export function getExercise(state, id) {
@@ -47,6 +52,11 @@ export function getExercise(state, id) {
 
 export function activeExercises(state) {
   return state.data.exercises.filter((e) => !e.archived);
+}
+
+export function activeGroupExercises(group, exercises) {
+  const byID = new Map(exercises.map((exercise) => [exercise.id, exercise]));
+  return group.exerciseIds.map((id) => byID.get(id)).filter((exercise) => exercise && !exercise.archived);
 }
 
 export function sortedSessions(state, descending = false) {

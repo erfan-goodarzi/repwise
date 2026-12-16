@@ -28,10 +28,10 @@ If that file is missing, Repwise generates the same starter exercise library and
 
 ## Using Repwise
 
-- **Log** records a workout for the selected date and saves edits automatically. Adding an exercise prefills the sets from your last workout for that exercise, or from its library defaults. Enter weight in kilograms or leave it blank for bodyweight. Each set supports up to 200 reps and 500 kg.
-- **Progress** gives one overall trend and an exercise-by-exercise breakdown. Compare the last 30 days with the previous 30 days, or compare the last two times you trained each exercise. Charts show reps, best sets, weight, and weekly consistency.
-- **History** lets you browse previous workouts, filter by exercise, and open any workout in Log.
-- **Exercises** manages your exercise library. Archiving an exercise hides it from the Log picker and preserves its workout history.
+- **Log** records a workout for the selected date and saves edits automatically. Add an exercise or a whole workout group from the picker. Added exercises use sets from your last workout or their library defaults. Enter weight in kilograms or leave it blank for bodyweight. Each set supports up to 200 reps and 500 kg.
+- **Progress** gives one overall trend and an exercise-by-exercise breakdown. Compare the last 30 days with the previous 30 days, or compare the last two times you trained each exercise. Charts show reps, best sets, weight, and weekly consistency and can be filtered by exercise and date range.
+- **History** lets you browse previous workouts by exercise and date range and open any workout in Log.
+- **Exercises** manages your exercise library and reusable workout groups. Create a named group such as Push day and select the exercises you want to add together from Log. Archiving an exercise hides it from the Log picker and preserves its workout history.
 
 The calendar uses Solar Hijri dates in Persian and Gregorian dates in English.
 

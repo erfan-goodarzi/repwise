@@ -1,6 +1,7 @@
 import { isRTL } from "../i18n.js";
-import { setsForExercise, sortedSessions, statsFromSets } from "../store.js";
+import { setsForExercise, statsFromSets } from "../store.js";
 import { addDaysISO, parseISO, todayISO } from "../utils.js";
+import { sessionsInRange } from "./progress-filter.js";
 
 function startOfWeek(date) {
   const start = isRTL() ? 6 : 1;
@@ -22,15 +23,14 @@ function weeklyTotals(points, end) {
   return [...weeks.values()];
 }
 
-export function chartData(state, exercise) {
-  const today = todayISO();
-  const sessions = sortedSessions(state).filter((session) => session.date <= today);
+export function chartData(state, exercise, range) {
+  const sessions = sessionsInRange(state, range);
   const points = sessions.map((session) => ({
     date: session.date,
     ...statsFromSets(setsForExercise(session, exercise)),
   })).filter((point) => point.totalSets);
   const weighted = points.filter((point) => point.topWeight !== null);
-  const end = startOfWeek(today);
+  const end = startOfWeek(todayISO());
   const weekly = weeklyTotals(points, end);
   const allWeeks = weeklyTotals(sessions, end);
   return [

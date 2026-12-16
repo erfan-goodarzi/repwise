@@ -5,8 +5,10 @@ import { t } from "../i18n.js";
 import { getExercise, normalizeExercise, replaceExerciseInState } from "../store.js";
 import { emptyState } from "../ui.js";
 import { escapeHTML as esc, icon, normalizeWeight, plainWeight } from "../utils.js";
+import { createGroups } from "./groups.js";
 
 export function createExercises({ els, state, toast }) {
+  const groups = createGroups({ state, toast });
   els.exerciseReps.max = MAX_REPS;
   els.exerciseWeight.max = MAX_WEIGHT;
   let editingId = null;
@@ -52,6 +54,7 @@ export function createExercises({ els, state, toast }) {
   }
 
   function render() {
+    groups.render();
     const active = state.data.exercises.filter((exercise) => !exercise.archived);
     const archived = state.data.exercises.filter((exercise) => exercise.archived);
     const wasOpen = els.exerciseList.querySelector("details")?.open;

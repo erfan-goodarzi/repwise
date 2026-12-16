@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"sync"
 	"time"
 )
@@ -52,6 +53,10 @@ func cloneData(in Data) Data {
 	for i, e := range in.Exercises {
 		out.Exercises[i] = e
 		out.Exercises[i].DefaultWeight = cloneFloat(e.DefaultWeight)
+	}
+	for _, group := range in.Groups {
+		group.ExerciseIDs = slices.Clone(group.ExerciseIDs)
+		out.Groups = append(out.Groups, group)
 	}
 	for i, session := range in.Sessions {
 		out.Sessions[i] = Session{

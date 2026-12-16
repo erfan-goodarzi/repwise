@@ -101,6 +101,7 @@
     align-items: flex-start;
   }
 
+  .filter-fields,
   .filter-field {
     width: 100%;
     justify-content: space-between;

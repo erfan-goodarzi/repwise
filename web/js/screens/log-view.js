@@ -1,6 +1,6 @@
 import { t } from "../i18n.js";
 import { count, dateText, dayTitle, exerciseSpec, number } from "../format.js";
-import { activeExercises, findLoggedExercise, getExercise, getSession, latestSessionBefore } from "../store.js";
+import { activeExercises, activeGroupExercises, findLoggedExercise, getExercise, getSession, latestSessionBefore } from "../store.js";
 import { emptyState } from "../ui.js";
 import { escapeHTML as esc, icon, isMobile, plainWeight, todayISO } from "../utils.js";
 import { MAX_REPS, MAX_WEIGHT, MOBILE_QUERY } from "../config.js";
@@ -40,21 +40,34 @@ export function renderLog(els, state, pickerOpen, pickerQuery) {
         aria-label="${esc(t("picker.search"))}" placeholder="${esc(t("picker.search"))}" value="${esc(pickerQuery)}"></label>
        <div class="picker-list"></div>`
     : `<p class="picker-empty">${esc(t("picker.empty"))}</p>`;
-  renderPickerResults(els, library, session, pickerQuery);
+  renderPickerResults(els, state, session, pickerQuery);
 }
 
-export function renderPickerResults(els, library, session, query) {
+export function renderPickerResults(els, state, session, query) {
   const list = els.pickerBody.querySelector(".picker-list");
   if (!list) return;
-  const matches = library.filter((exercise) => exercise.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
-  list.innerHTML = matches.map((exercise) => {
+  const term = query.trim().toLocaleLowerCase();
+  const matches = ({ name }) => name.toLocaleLowerCase().includes(term);
+  const groups = state.data.groups.filter(matches).map((group) => {
+    const members = activeGroupExercises(group, state.data.exercises);
+    if (!members.length) return "";
+    const added = members.every(({ id }) => findLoggedExercise(session, id));
+    const detail = t("groups.pickerCount", { count: count(members.length, "exercise") });
+    return `<button type="button" class="picker-item${added ? " is-added" : ""}" data-action="pick-group"
+      data-id="${esc(group.id)}" aria-label="${esc(t(added ? "picker.alreadyAria" : "groups.addAria", { name: group.name }))}">
+      <span class="picker-copy"><strong>${esc(group.name)}</strong><small>${esc(detail)}</small></span>
+      <span class="picker-add">${icon(added ? "check" : "plus")}</span>
+    </button>`;
+  }).join("");
+  const exercises = activeExercises(state).filter(matches).map((exercise) => {
     const added = Boolean(findLoggedExercise(session, exercise.id));
     return `<button type="button" class="picker-item${added ? " is-added" : ""}" data-action="pick"
       data-id="${esc(exercise.id)}" aria-label="${esc(t(added ? "picker.alreadyAria" : "picker.addAria", { name: exercise.name }))}">
       <span class="picker-copy"><strong>${esc(exercise.name)}</strong><small>${esc(exerciseSpec(exercise))}</small></span>
       <span class="picker-add">${icon(added ? "check" : "plus")}</span>
     </button>`;
-  }).join("") || `<p class="picker-empty">${esc(t("picker.noResults"))}</p>`;
+  }).join("");
+  list.innerHTML = groups + exercises || `<p class="picker-empty">${esc(t("picker.noResults"))}</p>`;
 }
 
 function cardHTML(state, date, logged) {
