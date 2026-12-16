@@ -4,6 +4,14 @@ package store
 type Data struct {
 	Exercises []Exercise `json:"exercises"`
 	Sessions  []Session  `json:"sessions"`
+	Groups    []Group    `json:"groups,omitempty"`
+}
+
+// Group is a reusable list of exercises to add together in Log.
+type Group struct {
+	ID          string   `json:"id"`
+	Name        string   `json:"name"`
+	ExerciseIDs []string `json:"exerciseIds"`
 }
 
 // Exercise is something you can log, with optional defaults used when it has

@@ -15,6 +15,12 @@
   line-height: 1.5;
 }
 
+.filter-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
 .filter-field {
   display: inline-flex;
   align-items: center;

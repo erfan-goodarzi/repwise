@@ -113,7 +113,7 @@ export function createCharts(panel) {
     instances = [];
   }
 
-  function render(state, selection) {
+  function render(state, selection, range) {
     destroy();
     if (!window.Chart) {
       panel.innerHTML = emptyState("progress", t("charts.loadErrorTitle"), t("charts.loadErrorText"));
@@ -123,12 +123,14 @@ export function createCharts(panel) {
     const exercise = selection === "all" ? null : getExercise(state, selection);
     const subtitle = exercise ? exercise.name + (exercise.archived ? t("charts.removedSuffix") : "") : allExercises;
     const selected = exercise?.id ?? "all";
-    const configs = chartData(state, selected);
+    const configs = chartData(state, selected, range);
+    const filter = filterBar(state, "chart", selected, range, t("charts.focusNote"));
     if (!configs.some((config) => config.data.length)) {
-      panel.innerHTML = emptyState("progress", t("charts.emptyTitle"), t("charts.emptyText"));
+      panel.innerHTML = filter + (range === "all" ? emptyState("progress", t("charts.emptyTitle"), t("charts.emptyText"))
+        : emptyState("progress", t("filter.emptyTitle"), t("filter.emptyText")));
       return;
     }
-    panel.innerHTML = filterBar(state, "chart-exercise", selected, t("charts.focusNote"))
+    panel.innerHTML = filter
       + `<div class="chart-grid">${configs.map((config) =>
         cardHTML(config, config.key === "sessions" ? allExercises : subtitle)).join("")}</div>`;
     const current = generation;

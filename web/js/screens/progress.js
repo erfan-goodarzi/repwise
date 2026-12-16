@@ -4,7 +4,11 @@ import { renderHistory } from "./history.js";
 
 export function createProgress({ els, state, log }) {
   const charts = createCharts(els.progressCharts);
-  const view = { tab: "summary", period: "month", chartExercise: "all", historyExercise: "all" };
+  const view = { tab: "summary", period: "month" };
+  const filters = {
+    chart: { exercise: "all", range: "all" },
+    history: { exercise: "all", range: "all" },
+  };
   const panels = {
     summary: els.progressSummary,
     charts: els.progressCharts,
@@ -19,8 +23,8 @@ export function createProgress({ els, state, log }) {
     }
     if (current !== "charts") charts.destroy();
     if (current === "summary") renderSummary(els.progressSummary, state, view.period);
-    if (current === "charts") charts.render(state, view.chartExercise);
-    if (current === "history") renderHistory(els.progressHistory, state, view.historyExercise);
+    if (current === "charts") charts.render(state, filters.chart.exercise, filters.chart.range);
+    if (current === "history") renderHistory(els.progressHistory, state, filters.history.exercise, filters.history.range);
   }
 
   els.screens.progress.addEventListener("click", (event) => {
@@ -42,7 +46,7 @@ export function createProgress({ els, state, log }) {
       }
       case "period": view.period = button.dataset.period; break;
       case "view-chart":
-        view.chartExercise = button.dataset.id;
+        filters.chart.exercise = button.dataset.id;
         view.tab = "charts";
         break;
       case "edit-day": log.editDate(button.dataset.date); return;
@@ -56,10 +60,12 @@ export function createProgress({ els, state, log }) {
     render();
   });
   els.screens.progress.addEventListener("change", (event) => {
-    if (event.target.id === "chart-exercise") view.chartExercise = event.target.value;
-    else if (event.target.id === "history-exercise") view.historyExercise = event.target.value;
-    else return;
+    const { id, value } = event.target;
+    const [kind, field] = id.split("-");
+    if (!Object.hasOwn(filters, kind) || !Object.hasOwn(filters[kind], field)) return;
+    filters[kind][field] = value;
     render();
+    document.getElementById(id)?.focus({ preventScroll: true });
   });
 
   return { render, leave: charts.destroy };

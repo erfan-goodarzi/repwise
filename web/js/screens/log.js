@@ -2,7 +2,7 @@ import { MAX_REPS, MOBILE_QUERY } from "../config.js";
 import { number } from "../format.js";
 import { t } from "../i18n.js";
 import {
-  activeExercises, defaultSetsFor, ensureSession, findLoggedExercise, getExercise, getSession,
+  activeGroupExercises, defaultSetsFor, ensureSession, findLoggedExercise, getExercise, getSession,
   lastLoggedBefore, loggedPayloadForSession, removeSessionFromState,
 } from "../store.js";
 import { addDaysISO, deepClone, isMobile, isValidISODate, plainWeight, todayISO } from "../utils.js";
@@ -62,17 +62,21 @@ export function createLog({ els, state, saves, toast }) {
     });
   }
 
-  function pick(id) {
-    const exercise = getExercise(state, id);
-    if (!exercise || exercise.archived) return;
-    const session = ensureSession(state, state.logDate);
-    if (!findLoggedExercise(session, id)) {
-      const sets = lastLoggedBefore(state, id, state.logDate)?.sets;
-      session.loggedExercises.push({ exerciseId: id, sets: sets?.length ? sets : defaultSetsFor(exercise) });
+  function pick(exercises) {
+    const existing = getSession(state, state.logDate);
+    const missing = exercises.filter(({ id }) => !findLoggedExercise(existing, id));
+    if (missing.length) {
+      const session = ensureSession(state, state.logDate);
+      for (const exercise of missing) {
+        const sets = lastLoggedBefore(state, exercise.id, state.logDate)?.sets;
+        session.loggedExercises.push({ exerciseId: exercise.id, sets: sets?.length ? sets : defaultSetsFor(exercise) });
+      }
       saves.saveLogNow();
       render();
     }
-    const card = [...els.sessionExercises.children].find((item) => item.dataset.exercise === id);
+    const first = missing[0] ?? exercises[0];
+    if (!first) return;
+    const card = [...els.sessionExercises.children].find((item) => item.dataset.exercise === first.id);
     card?.scrollIntoView({ block: "nearest" });
   }
 
@@ -106,7 +110,14 @@ export function createLog({ els, state, saves, toast }) {
       els.pickerToggle.setAttribute("aria-expanded", String(pickerOpen));
       els.pickerBody.hidden = !pickerOpen;
     },
-    pick: (button) => pick(button.dataset.id),
+    pick: (button) => {
+      const exercise = getExercise(state, button.dataset.id);
+      if (exercise && !exercise.archived) pick([exercise]);
+    },
+    "pick-group": (button) => {
+      const group = state.data.groups.find(({ id }) => id === button.dataset.id);
+      if (group) pick(activeGroupExercises(group, state.data.exercises));
+    },
     "delete-workout": () => deleteWorkout(state.logDate),
     "remove-exercise": (button, session, logged) => removeExercise(session, logged),
     "step-reps": (button, session, logged, index) => {
@@ -142,7 +153,7 @@ export function createLog({ els, state, saves, toast }) {
   });
   els.pickerBody.addEventListener("input", (event) => {
     pickerQuery = event.target.value;
-    renderPickerResults(els, activeExercises(state), getSession(state, state.logDate), pickerQuery);
+    renderPickerResults(els, state, getSession(state, state.logDate), pickerQuery);
   });
 
   els.sessionExercises.addEventListener("input", (event) => {

@@ -155,6 +155,16 @@
           </div>
           <section class="exercise-list-panel" aria-labelledby="exercise-list-title">
             <div id="exercise-list" class="exercise-list"></div>
+            <section class="exercise-groups" aria-labelledby="groups-title">
+              <div class="group-heading">
+                <h2 id="groups-title" data-i18n="groups.title">Workout groups</h2>
+                <button class="small-button" type="button" id="new-group" data-group-action="new">
+                  <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-plus"></use></svg>
+                  <span data-i18n="groups.new">New group</span>
+                </button>
+              </div>
+              <div id="group-list" class="exercise-list"></div>
+            </section>
           </section>
 
           <aside class="panel-card exercise-form-panel" id="exercise-form-panel" aria-labelledby="exercise-form-title">
@@ -215,6 +225,28 @@
       </section>
     </main>
   </div>
+
+  <dialog id="group-dialog" class="group-dialog" aria-labelledby="group-dialog-title">
+    <form id="group-form">
+      <header class="group-heading">
+        <h2 id="group-dialog-title" data-i18n="groups.new">New group</h2>
+        <button type="button" class="icon-button" data-group-action="close" aria-label="Close" data-i18n-aria="groups.close">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#icon-x"></use></svg>
+        </button>
+      </header>
+      <label class="field">
+        <span class="field-label" data-i18n="groups.name">Group name</span>
+        <input class="text-input" name="name" type="text" maxlength="80" required
+               placeholder="e.g. Push day" data-i18n-placeholder="groups.placeholder">
+      </label>
+      <fieldset class="group-members">
+        <legend class="field-label" data-i18n="groups.members">Exercises in this group</legend>
+        <div id="group-options" class="group-options"></div>
+      </fieldset>
+      <p id="group-error" class="form-error" role="alert" hidden></p>
+      <button class="primary-button" type="submit" data-i18n="groups.save">Save group</button>
+    </form>
+  </dialog>
 
   <dialog id="date-picker" class="date-picker" aria-labelledby="date-picker-title">
     <header class="date-picker-head">
