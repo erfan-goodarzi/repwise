@@ -68,7 +68,3 @@ The server reads its frontend assets from `./web` by default. Use `-web` to poin
 | `internal/api/` | HTTP routes, JSON handlers, and API tests |
 | `internal/store/` | Workout models, validation, starter data, and JSON persistence |
 | `web/` | HTML, CSS, JavaScript, translations, fonts, and Chart.js |
-
-## Contributors
-
-Built by [Erfan Goodarzi](https://github.com/erfan-goodarzi) with contributions from [OpenAI Codex](https://github.com/codex).
